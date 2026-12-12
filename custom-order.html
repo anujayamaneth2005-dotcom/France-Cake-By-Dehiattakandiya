@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Cake Studio — France Cake By Dehiattakandiya</title>
+  <meta name="description" content="Design your bespoke wedding, birthday, or celebration cake online with instant LKR pricing from France Cake By Dehiattakandiya." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-ivory-100 text-cocoa-900">
+
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Header -->
+    <section class="bg-ivory-200/60 border-b border-cocoa-900/10 py-14 sm:py-16 bg-patisserie-dots">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold">Atelier Sur Mesure</span>
+        <h1 class="font-display text-4xl sm:text-5xl text-cocoa-900 mt-2 mb-3">Custom Cake Studio</h1>
+        <p class="text-cocoa-700/85 text-base leading-relaxed">
+          Craft your one-of-a-kind centerpiece. Select your tier architecture, sponge, French buttercream, and finishing style for an instant estimate.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Configurator -->
+    <section class="py-12 lg:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <form id="custom-cake-form" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left Configuration Steps -->
+          <div class="lg:col-span-7 space-y-8">
+            <!-- Step 1: Occasion & Tier Size -->
+            <div class="bg-ivory-50 rounded-3xl p-6 sm:p-8 border border-cocoa-900/10 shadow-soft space-y-5">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-cocoa-900 text-gold-300 text-xs font-bold flex items-center justify-center">1</span>
+                <h2 class="font-display text-2xl text-cocoa-900">Occasion &amp; Size</h2>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-cocoa-700 mb-2">Celebration Type</label>
+                  <select id="cc-occasion" class="w-full px-4 py-3 rounded-xl bg-ivory-100 border border-cocoa-900/15 text-sm focus:outline-none focus:border-gold-500">
+                    <option value="Birthday Celebration">Birthday Celebration</option>
+                    <option value="Wedding / Homecoming">Wedding / Homecoming</option>
+                    <option value="Anniversary">Anniversary</option>
+                    <option value="Engagement">Engagement</option>
+                    <option value="Baby Shower / Gender Reveal">Baby Shower / Naming</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-cocoa-700 mb-2">Event Date</label>
+                  <input id="cc-date" type="date" required class="w-full px-4 py-3 rounded-xl bg-ivory-100 border border-cocoa-900/15 text-sm focus:outline-none focus:border-gold-500" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-cocoa-700 mb-2.5">Select Weight &amp; Tiers</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="option-pill cursor-pointer">
+                    <input type="radio" name="tierSize" value="1kg Single Tier|5500|images/cake-fraisier.jpg" class="hidden" checked />
+                    <span class="flex items-center justify-between px-4 py-3.5 rounded-2xl border border-cocoa-900/15 bg-ivory-100 text-sm transition">
+                      <span><strong>1kg Single Tier</strong><br/><small class="opacity-75 text-xs">8–12 guests</small></span>
+                      <strong class="text-xs">Rs. 5,500</strong>
+                    </span>
+                  </label>
+                  <label class="option-pill cursor-pointer">
+                    <input type="radio" name="tierSize" value="2kg Two-Tier|10800|images/hero-cake.jpg" class="hidden" />
+                    <span class="flex items-center justify-between px-4 py-3.5 rounded-2xl border border-cocoa-900/15 bg-ivory-100 text-sm transition">
+                      <span><strong>2kg Two-Tier</strong><br/><small class="opacity-75 text-xs">20–25 guests</small></span>
+                      <strong class="text-xs">Rs. 10,800</strong>
+                    </span>
+                  </label>
+                  <label class="option-pill cursor-pointer">
+                    <input type="radio" name="tierSize" value="3kg Three-Tier Bridal|26500|images/cake-wedding.jpg" class="hidden" />
+                    <span class="flex items-center justify-between px-4 py-3.5 rounded-2xl border border-cocoa-900/15 bg-ivory-100 text-sm transition">
+                      <span><strong>3kg Three-Tier</strong><br/><small class="opacity-75 text-xs">65–85 guests</small></span>
+                      <strong class="text-xs">Rs. 26,500</strong>
+                    </span>
+                  </label>
+                  <label class="option-pill cursor-pointer">
+                    <input type="radio" name="tierSize" value="4kg Grand Couture|38000|images/cake-wedding.jpg" class="hidden" />
+                    <span class="flex items-center justify-between px-4 py-3.5 rounded-2xl border border-cocoa-900/15 bg-ivory-100 text-sm transition">
+                      <span><strong>4kg Grand Tier</strong><br/><small class="opacity-75 text-xs">110+ guests</small></span>
+                      <strong class="text-xs">Rs. 38,000</strong>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Sponge & Filling -->
+            <div class="bg-ivory-50 rounded-3xl p-6 sm:p-8 border border-cocoa-900/10 shadow-soft space-y-5">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-cocoa-900 text-gold-300 text-xs font-bold flex items-center justify-center">2</span>
+                <h2 class="font-display text-2xl text-cocoa-900">Sponge &amp; French Filling</h2>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-cocoa-700 mb-2.5">Sponge Base</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="option-pill cursor-pointer">
+                    <input type="radio" name="sponge" value="Madagascar Vanilla Bean|0" class="hidden" checked />
+                    <span class="flex justify-between px-4 py-3 rounded-xl border border-cocoa-900/15 bg-ivory-100 text-sm">
+                      <span>Madagascar Vanilla Bean</span><small class="opacity-75">Included</small>
+                    </span>
+                  </label>
+                  <label class="option-pill cursor-pointer">
+                    <input type="radio" name="sponge" value="70% Belgian Dark Cocoa|650" class="hidden" />
+                    <span class="flex justify-between px-4 py-3 rounded-xl border border-cocoa-900/15 bg-ivory-100 text-sm">
+                      <span>70% Belgian Dark Cocoa</span><small class="opacity-75">+Rs. 650</small>
+                    </span>
+                  </label>
+                  <label class="option-pill cursor-pointer">
+                    <input type="radio" name="sponge" value="Roasted Pistachio Almond|950" class="hidden" />
+                    <span class="flex justify-between px-4 py-3 rounded-xl border border-cocoa-900/15 bg-ivory-100 text-sm">
+                      <span>Roasted Pistachio Almond</span><small class="opacity-75">+Rs. 950</small>
+                    </span>
+                  </label>
+                  <label class="option-pill cursor-pointer">
+                    <input type="radio" name="sponge" value="Red Velvet Cocoa|550" class="hidden" />
+                    <span class="flex justify-between px-4 py-3 rounded-xl border border-cocoa-900/15 bg-ivory-100 text-sm">
+                      <span>Red Velvet Cocoa</span><small class="opacity-75">+Rs. 550</small>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-cocoa-700 mb-2.5">Cream &amp; Filling</label>
+                <select id="cc-filling" class="w-full px-4 py-3 rounded-xl bg-ivory-100 border border-cocoa-900/15 text-sm focus:outline-none focus:border-gold-500">
+                  <option value="Swiss Meringue Buttercream|0">Swiss Meringue Buttercream (Included)</option>
+                  <option value="Whipped Dark Chocolate Ganache|800">Whipped Dark Chocolate Ganache (+Rs. 800)</option>
+                  <option value="Strawberry Mascarpone Chantilly|700">Strawberry Mascarpone Chantilly (+Rs. 700)</option>
+                  <option value="Salted Caramel & Hazelnut Praline|900">Salted Caramel &amp; Hazelnut Praline (+Rs. 900)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Step 3: Aesthetic Finish & Inscription -->
+            <div class="bg-ivory-50 rounded-3xl p-6 sm:p-8 border border-cocoa-900/10 shadow-soft space-y-5">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-cocoa-900 text-gold-300 text-xs font-bold flex items-center justify-center">3</span>
+                <h2 class="font-display text-2xl text-cocoa-900">Decor &amp; Personalization</h2>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="option-pill cursor-pointer">
+                  <input type="radio" name="finish" value="Wild Berries & 24k Gold Leaf|1200|images/hero-cake.jpg" class="hidden" checked />
+                  <span class="flex justify-between px-4 py-3 rounded-xl border border-cocoa-900/15 bg-ivory-100 text-sm">
+                    <span>Berries &amp; 24k Gold Leaf</span><small class="opacity-75">+Rs. 1,200</small>
+                  </span>
+                </label>
+                <label class="option-pill cursor-pointer">
+                  <input type="radio" name="finish" value="Fresh Peonies & Foliage|1800|images/cake-wedding.jpg" class="hidden" />
+                  <span class="flex justify-between px-4 py-3 rounded-xl border border-cocoa-900/15 bg-ivory-100 text-sm">
+                    <span>Fresh Peonies &amp; Florals</span><small class="opacity-75">+Rs. 1,800</small>
+                  </span>
+                </label>
+                <label class="option-pill cursor-pointer">
+                  <input type="radio" name="finish" value="Macarons & Rose Petals|1400|images/cake-pistachio.jpg" class="hidden" />
+                  <span class="flex justify-between px-4 py-3 rounded-xl border border-cocoa-900/15 bg-ivory-100 text-sm">
+                    <span>Macarons &amp; Rose Petals</span><small class="opacity-75">+Rs. 1,400</small>
+                  </span>
+                </label>
+                <label class="option-pill cursor-pointer">
+                  <input type="radio" name="finish" value="Mirror Glaze & Hazelnuts|1100|images/cake-chocolate.jpg" class="hidden" />
+                  <span class="flex justify-between px-4 py-3 rounded-xl border border-cocoa-900/15 bg-ivory-100 text-sm">
+                    <span>Mirror Glaze &amp; Nuts</span><small class="opacity-75">+Rs. 1,100</small>
+                  </span>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-cocoa-700 mb-1.5">Message on Cake</label>
+                  <input id="cc-inscription" type="text" maxlength="55" placeholder="e.g. Happy 25th Birthday Kavya!" class="w-full px-4 py-3 rounded-xl bg-ivory-100 border border-cocoa-900/15 text-sm focus:outline-none focus:border-gold-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-cocoa-700 mb-1.5">Dietary Preference</label>
+                  <select id="cc-dietary" class="w-full px-4 py-3 rounded-xl bg-ivory-100 border border-cocoa-900/15 text-sm focus:outline-none focus:border-gold-500">
+                    <option value="Classic Recipe">Classic Recipe (Eggs &amp; Dairy)</option>
+                    <option value="100% Eggless (+Rs. 450)">100% Eggless (+Rs. 450)</option>
+                    <option value="Reduced Sugar">Reduced Sugar</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-cocoa-700 mb-1.5">Color Palette / Special Notes</label>
+                <textarea id="cc-notes" rows="3" placeholder="Tell us your theme colors (e.g. ivory & dusty rose) or delivery notes in Dehiattakandiya..." class="w-full px-4 py-3 rounded-xl bg-ivory-100 border border-cocoa-900/15 text-sm focus:outline-none focus:border-gold-500"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sticky Live Summary -->
+          <div class="lg:col-span-5 lg:sticky lg:top-28">
+            <div class="bg-cocoa-900 text-ivory-100 rounded-[2rem] overflow-hidden shadow-luxe border border-gold-500/25">
+              <div class="aspect-[16/10] bg-cocoa-950 relative overflow-hidden">
+                <img id="cc-preview-img" src="images/hero-cake.jpg" alt="Custom cake style preview" class="w-full h-full object-cover transition-all duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-cocoa-900 via-transparent to-transparent"></div>
+                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cocoa-950/80 text-gold-300 text-[10px] uppercase tracking-widest font-semibold">Live Style Inspiration</span>
+              </div>
+
+              <div class="p-6 sm:p-8 space-y-5">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.22em] text-gold-400 font-semibold">Your Bespoke Blueprint</span>
+                  <h3 id="sum-occasion" class="font-display text-2xl text-ivory-50 mt-1">Birthday Celebration</h3>
+                </div>
+
+                <dl class="space-y-2.5 text-sm border-y border-ivory-100/10 py-4">
+                  <div class="flex justify-between gap-4">
+                    <dt class="text-ivory-200/65">Architecture</dt>
+                    <dd id="sum-tier" class="font-medium text-right">1kg Single Tier</dd>
+                  </div>
+                  <div class="flex justify-between gap-4">
+                    <dt class="text-ivory-200/65">Sponge</dt>
+                    <dd id="sum-sponge" class="font-medium text-right">Madagascar Vanilla Bean</dd>
+                  </div>
+                  <div class="flex justify-between gap-4">
+                    <dt class="text-ivory-200/65">Filling</dt>
+                    <dd id="sum-filling" class="font-medium text-right">Swiss Meringue Buttercream</dd>
+                  </div>
+                  <div class="flex justify-between gap-4">
+                    <dt class="text-ivory-200/65">Finish</dt>
+                    <dd id="sum-finish" class="font-medium text-right">Wild Berries &amp; 24k Gold Leaf</dd>
+                  </div>
+                  <div class="flex justify-between gap-4">
+                    <dt class="text-ivory-200/65">Dietary</dt>
+                    <dd id="sum-dietary" class="font-medium text-right">Classic Recipe</dd>
+                  </div>
+                </dl>
+
+                <div class="flex items-end justify-between">
+                  <div>
+                    <span class="block text-xs text-ivory-200/65">Estimated Total</span>
+                    <span id="sum-price" class="font-display text-3xl sm:text-4xl text-gold-300 font-semibold">Rs. 6,700</span>
+                  </div>
+                  <span class="text-[11px] text-ivory-200/60">24–48h lead time</span>
+                </div>
+
+                <div class="space-y-2.5 pt-2">
+                  <button type="submit" class="btn-gold w-full py-3.5 rounded-full bg-gold-500 hover:bg-gold-400 text-cocoa-950 font-semibold text-sm transition shadow-gold">
+                    Add Custom Cake to Bag
+                  </button>
+                  <button id="cc-whatsapp-btn" type="button" class="w-full py-3 rounded-full border border-ivory-100/20 hover:border-gold-400 text-ivory-100 text-xs font-semibold uppercase tracking-wider transition">
+                    Send Design Brief via WhatsApp
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('custom-cake-form');
+      const dateInput = document.getElementById('cc-date');
+
+      // Default date = 2 days from now
+      const d = new Date();
+      d.setDate(d.getDate() + 2);
+      dateInput.value = d.toISOString().split('T')[0];
+
+      function computeDesign() {
+        const occasion = document.getElementById('cc-occasion').value;
+        const [tierLabel, tierPriceStr, tierImg] = document.querySelector('input[name="tierSize"]:checked').value.split('|');
+        const [spongeLabel, spongePriceStr] = document.querySelector('input[name="sponge"]:checked').value.split('|');
+        const [fillingLabel, fillingPriceStr] = document.getElementById('cc-filling').value.split('|');
+        const [finishLabel, finishPriceStr, finishImg] = document.querySelector('input[name="finish"]:checked').value.split('|');
+        const dietary = document.getElementById('cc-dietary').value;
+        const inscription = document.getElementById('cc-inscription').value.trim();
+
+        const dietaryExtra = dietary.includes('Eggless') ? 450 : 0;
+        const total = parseInt(tierPriceStr, 10) + parseInt(spongePriceStr, 10) + parseInt(fillingPriceStr, 10) + parseInt(finishPriceStr, 10) + dietaryExtra;
+
+        document.getElementById('sum-occasion').textContent = occasion;
+        document.getElementById('sum-tier').textContent = tierLabel;
+        document.getElementById('sum-sponge').textContent = spongeLabel;
+        document.getElementById('sum-filling').textContent = fillingLabel;
+        document.getElementById('sum-finish').textContent = finishLabel;
+        document.getElementById('sum-dietary').textContent = dietary;
+        document.getElementById('sum-price').textContent = window.formatLKR(total);
+
+        const previewImg = finishImg || tierImg;
+        document.getElementById('cc-preview-img').src = previewImg;
+
+        return { occasion, tierLabel, spongeLabel, fillingLabel, finishLabel, dietary, inscription, total, previewImg, date: dateInput.value, notes: document.getElementById('cc-notes').value.trim() };
+      }
+
+      form.addEventListener('change', computeDesign);
+      form.addEventListener('input', computeDesign);
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const d = computeDesign();
+        const customProduct = {
+          id: 'bespoke-' + Date.now(),
+          name: `Custom ${d.occasion} (${d.spongeLabel})`,
+          image: d.previewImg,
+          priceLKR: d.total,
+          sizes: [{ label: `${d.tierLabel} • ${d.finishLabel}`, multiplier: 1 }]
+        };
+        const note = [d.inscription ? `Text: ${d.inscription}` : '', `For ${d.date}`].filter(Boolean).join(' | ');
+        window.CartStore.addItem(customProduct, 0, note, 1);
+        window.openCartDrawer();
+      });
+
+      document.getElementById('cc-whatsapp-btn').addEventListener('click', () => {
+        const d = computeDesign();
+        const msg = encodeURIComponent(
+          `Bonjour France Cake By Dehiattakandiya! I'd like a custom cake:\n` +
+          `• Occasion: ${d.occasion}\n` +
+          `• Date: ${d.date}\n` +
+          `• Size: ${d.tierLabel}\n` +
+          `• Sponge: ${d.spongeLabel}\n` +
+          `• Filling: ${d.fillingLabel}\n` +
+          `• Finish: ${d.finishLabel}\n` +
+          `• Dietary: ${d.dietary}\n` +
+          (d.inscription ? `• Inscription: "${d.inscription}"\n` : '') +
+          (d.notes ? `• Notes: ${d.notes}\n` : '') +
+          `Estimated Total: ${window.formatLKR(d.total)}`
+        );
+        window.open(`https://wa.me/94771234567?text=${msg}`, '_blank', 'noopener');
+      });
+
+      computeDesign();
+    });
+  </script>
+</body>
+</html>

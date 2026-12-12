@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signature Menu — France Cake By Dehiattakandiya</title>
+  <meta name="description" content="Browse signature French celebration cakes, Belgian chocolate ganache gateaux, strawberry fraisier, and tiered wedding cakes in Dehiattakandiya." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-ivory-100 text-cocoa-900">
+
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Page Hero -->
+    <section class="bg-ivory-200/60 border-b border-cocoa-900/10 py-14 sm:py-20 bg-patisserie-dots">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold">La Carte Pâtisserie</span>
+        <h1 class="font-display text-4xl sm:text-6xl text-cocoa-900 mt-3 mb-4">Our Signature Cake Menu</h1>
+        <p class="text-cocoa-700/85 text-base sm:text-lg leading-relaxed">
+          Every cake is baked to order or in morning micro-batches in Dehiattakandiya. Select your ideal weight and add personalized cake inscriptions right from Quick View.
+        </p>
+      </div>
+    </section>
+
+    <!-- Filter & Search Controls -->
+    <section class="py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="bg-ivory-50 rounded-3xl p-4 sm:p-5 border border-cocoa-900/10 shadow-soft flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+          <!-- Category Pills -->
+          <div id="menu-filter-tabs" class="flex flex-wrap items-center gap-2">
+            <button type="button" data-cat="all" class="filter-tab px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-cocoa-900 text-ivory-50 transition">All Creations</button>
+            <button type="button" data-cat="signature" class="filter-tab px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-ivory-200 text-cocoa-800 hover:bg-gold-500/20 transition">Signature Gateaux</button>
+            <button type="button" data-cat="celebration" class="filter-tab px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-ivory-200 text-cocoa-800 hover:bg-gold-500/20 transition">Celebration Cakes</button>
+            <button type="button" data-cat="wedding" class="filter-tab px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-ivory-200 text-cocoa-800 hover:bg-gold-500/20 transition">Wedding Tiers</button>
+          </div>
+
+          <!-- Search & Sort -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div class="relative">
+              <input id="menu-search" type="search" placeholder="Search flavor or cake..."
+                class="w-full sm:w-60 pl-10 pr-4 py-2.5 rounded-full bg-ivory-100 border border-cocoa-900/15 text-sm focus:outline-none focus:border-gold-500" />
+              <svg class="w-4 h-4 text-cocoa-700/50 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z"/>
+              </svg>
+            </div>
+            <select id="menu-sort" aria-label="Sort cakes"
+              class="px-4 py-2.5 rounded-full bg-ivory-100 border border-cocoa-900/15 text-xs font-semibold text-cocoa-800 focus:outline-none focus:border-gold-500">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+
+        <!-- Empty State -->
+        <div id="menu-empty" class="hidden text-center py-16 bg-ivory-50 rounded-3xl border border-cocoa-900/10">
+          <p class="font-display text-2xl text-cocoa-900 mb-2">No cakes matched your filter</p>
+          <p class="text-sm text-cocoa-700/75 mb-5">Try another flavor keyword or clear your category filter.</p>
+          <button id="reset-filters-btn" type="button" class="px-6 py-2.5 rounded-full bg-cocoa-900 text-ivory-50 text-xs font-semibold uppercase tracking-wider">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dietary & Ordering Note -->
+    <section class="pb-20 pt-4">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-ivory-50 border border-gold-500/25 p-8 sm:p-10 grid grid-cols-1 md:grid-cols-3 gap-8 shadow-soft">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-gold-600 font-bold">Eggless &amp; Dietary</span>
+            <h3 class="font-display text-2xl text-cocoa-900 mt-1 mb-2">Vegetarian Friendly</h3>
+            <p class="text-sm text-cocoa-700/80 leading-relaxed">Most signature sponges can be prepared 100% eggless or reduced-sugar on 24-hour advance request.</p>
+          </div>
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-gold-600 font-bold">Chilled Transport</span>
+            <h3 class="font-display text-2xl text-cocoa-900 mt-1 mb-2">Dehiattakandiya Delivery</h3>
+            <p class="text-sm text-cocoa-700/80 leading-relaxed">Careful insulated delivery across Dehiattakandiya, Girandurukotte, and Mahiyanganaya.</p>
+          </div>
+          <div class="flex flex-col justify-between items-start">
+            <div>
+              <span class="text-xs uppercase tracking-[0.2em] text-gold-600 font-bold">Need Something Custom?</span>
+              <h3 class="font-display text-2xl text-cocoa-900 mt-1 mb-2">Bespoke Creations</h3>
+            </div>
+            <a href="custom-order.html" class="mt-2 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cocoa-900 text-ivory-50 text-xs font-semibold uppercase tracking-wider hover:bg-gold-500 hover:text-cocoa-950 transition">
+              Open Custom Cake Studio →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let activeCategory = 'all';
+      let searchQuery = '';
+      let sortBy = 'featured';
+
+      const grid = document.getElementById('menu-grid');
+      const empty = document.getElementById('menu-empty');
+      const tabs = document.querySelectorAll('.filter-tab');
+      const searchInput = document.getElementById('menu-search');
+      const sortSelect = document.getElementById('menu-sort');
+      const resetBtn = document.getElementById('reset-filters-btn');
+
+      function renderMenu() {
+        let list = [...(window.CAKE_PRODUCTS || [])];
+
+        if (activeCategory !== 'all') {
+          list = list.filter((p) => p.category === activeCategory);
+        }
+        if (searchQuery.trim()) {
+          const q = searchQuery.toLowerCase();
+          list = list.filter(
+            (p) =>
+              p.name.toLowerCase().includes(q) ||
+              p.shortDesc.toLowerCase().includes(q) ||
+              p.flavors.some((f) => f.toLowerCase().includes(q))
+          );
+        }
+        if (sortBy === 'price-asc') {
+          list.sort((a, b) => a.priceLKR - b.priceLKR);
+        } else if (sortBy === 'price-desc') {
+          list.sort((a, b) => b.priceLKR - a.priceLKR);
+        } else if (sortBy === 'rating') {
+          list.sort((a, b) => b.rating - a.rating);
+        }
+
+        if (!list.length) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          empty.classList.add('hidden');
+          grid.innerHTML = list.map(window.createProductCardHTML).join('');
+        }
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeCategory = tab.dataset.cat;
+          tabs.forEach((t) => {
+            t.classList.remove('bg-cocoa-900', 'text-ivory-50');
+            t.classList.add('bg-ivory-200', 'text-cocoa-800');
+          });
+          tab.classList.remove('bg-ivory-200', 'text-cocoa-800');
+          tab.classList.add('bg-cocoa-900', 'text-ivory-50');
+          renderMenu();
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderMenu();
+      });
+
+      sortSelect.addEventListener('change', (e) => {
+        sortBy = e.target.value;
+        renderMenu();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        activeCategory = 'all';
+        searchQuery = '';
+        sortBy = 'featured';
+        searchInput.value = '';
+        sortSelect.value = 'featured';
+        tabs[0].click();
+      });
+
+      renderMenu();
+    });
+  </script>
+</body>
+</html>

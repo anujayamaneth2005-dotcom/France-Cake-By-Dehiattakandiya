@@ -1,0 +1,160 @@
+/* Custom styles for France Cake By Dehiattakandiya */
+
+:root {
+  --ivory: #FAF6F0;
+  --cocoa: #241814;
+  --gold: #C59B5F;
+  --gold-light: #E3C796;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FAF6F0;
+  color: #241814;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF6F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #D8C7B4;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C59B5F;
+}
+
+/* Subtle Patisserie Paper Dot Pattern */
+.bg-patisserie-dots {
+  background-image: radial-gradient(rgba(197, 155, 95, 0.16) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Glass Navbar */
+.nav-scrolled {
+  background-color: rgba(253, 251, 247, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(197, 155, 95, 0.2);
+  box-shadow: 0 8px 30px -12px rgba(36, 24, 20, 0.1);
+}
+
+/* Editorial Image Hover Zoom */
+.cake-card-img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cake-card:hover .cake-card-img {
+  transform: scale(1.07);
+}
+
+/* Marquee Animation */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Reveal Animations */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-up.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Shimmer Gold Button */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.btn-gold::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: rotate(25deg);
+  transition: left 0.6s ease;
+}
+.btn-gold:hover::after {
+  left: 130%;
+}
+
+/* Drawer & Modal Transitions */
+.drawer-panel {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.drawer-backdrop {
+  transition: opacity 0.3s ease;
+}
+
+/* Toast Notification */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.toast-enter {
+  animation: toastIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom Radio Pills */
+.option-pill input:checked + span {
+  background-color: #241814;
+  color: #FAF6F0;
+  border-color: #241814;
+}
+
+/* Accordion */
+.faq-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s ease;
+}
+.faq-item.open .faq-content {
+  grid-template-rows: 1fr;
+}
+.faq-inner {
+  overflow: hidden;
+}
+.faq-item.open .faq-icon {
+  transform: rotate(45deg);
+}

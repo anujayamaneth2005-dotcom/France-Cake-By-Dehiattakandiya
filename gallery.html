@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — France Cake By Dehiattakandiya</title>
+  <meta name="description" content="Explore our patisserie lookbook of bespoke wedding cakes, French gateaux, and artisan celebration creations from Dehiattakandiya." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-ivory-100 text-cocoa-900">
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="bg-ivory-200/60 border-b border-cocoa-900/10 py-14 sm:py-20 bg-patisserie-dots">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold">Galerie d’Art</span>
+        <h1 class="font-display text-4xl sm:text-6xl text-cocoa-900 mt-3 mb-4">Patisserie Lookbook</h1>
+        <p class="text-cocoa-700/85 text-base sm:text-lg leading-relaxed">
+          A curated visual journal of celebration centerpieces, mirror-glazed chocolates, and floral bridal tiers crafted in our Dehiattakandiya kitchen.
+        </p>
+      </div>
+    </section>
+
+    <section class="py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <!-- Category Filter -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <button type="button" data-gcat="all" class="gallery-tab px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-cocoa-900 text-ivory-50 transition">All Photographs</button>
+          <button type="button" data-gcat="signature" class="gallery-tab px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-ivory-200 text-cocoa-800 hover:bg-gold-500/20 transition">Signature Gateaux</button>
+          <button type="button" data-gcat="celebration" class="gallery-tab px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-ivory-200 text-cocoa-800 hover:bg-gold-500/20 transition">Celebrations</button>
+          <button type="button" data-gcat="wedding" class="gallery-tab px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-ivory-200 text-cocoa-800 hover:bg-gold-500/20 transition">Bridal Tiers</button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="gallery-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa-950/85 backdrop-blur-md">
+      <div class="max-w-4xl w-full bg-ivory-50 rounded-3xl overflow-hidden shadow-2xl border border-gold-500/30 relative">
+        <button id="close-lightbox" type="button" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-cocoa-900/80 text-ivory-50 hover:bg-gold-500 hover:text-cocoa-950 flex items-center justify-center transition" aria-label="Close lightbox">
+          ✕
+        </button>
+        <div class="bg-cocoa-950 max-h-[70vh] overflow-hidden flex items-center justify-center">
+          <img id="lb-img" src="" alt="" class="w-full max-h-[70vh] object-contain" />
+        </div>
+        <div class="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 id="lb-title" class="font-display text-2xl text-cocoa-900"></h3>
+            <p id="lb-caption" class="text-sm text-cocoa-700/80 mt-1"></p>
+          </div>
+          <a href="custom-order.html" class="shrink-0 px-6 py-3 rounded-full bg-cocoa-900 text-ivory-50 text-xs font-semibold uppercase tracking-wider hover:bg-gold-500 hover:text-cocoa-950 transition text-center">
+            Request Similar Style
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let activeCat = 'all';
+      const grid = document.getElementById('gallery-grid');
+      const tabs = document.querySelectorAll('.gallery-tab');
+      const lb = document.getElementById('gallery-lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbTitle = document.getElementById('lb-title');
+      const lbCaption = document.getElementById('lb-caption');
+
+      function renderGallery() {
+        const items = (window.GALLERY_ITEMS || []).filter((item) => activeCat === 'all' || item.category === activeCat);
+        grid.innerHTML = items
+          .map(
+            (item) => `
+          <figure class="cake-card group relative rounded-3xl overflow-hidden bg-ivory-200 border border-cocoa-900/10 shadow-soft cursor-pointer aspect-[4/4.3]" data-gid="${item.id}">
+            <img src="${item.image}" alt="${item.title}" loading="lazy" class="cake-card-img w-full h-full object-cover" />
+            <figcaption class="absolute inset-0 bg-gradient-to-t from-cocoa-950/85 via-cocoa-950/15 to-transparent opacity-90 group-hover:opacity-100 transition p-6 flex flex-col justify-end text-ivory-50">
+              <span class="text-[10px] uppercase tracking-[0.22em] text-gold-300 font-semibold">${item.category}</span>
+              <h3 class="font-display text-2xl mt-1">${item.title}</h3>
+              <p class="text-xs text-ivory-200/85 mt-1 line-clamp-2">${item.caption}</p>
+            </figcaption>
+          </figure>
+        `
+          )
+          .join('');
+
+        grid.querySelectorAll('[data-gid]').forEach((card) => {
+          card.addEventListener('click', () => {
+            const item = window.GALLERY_ITEMS.find((x) => x.id === card.dataset.gid);
+            if (!item) return;
+            lbImg.src = item.image;
+            lbImg.alt = item.title;
+            lbTitle.textContent = item.title;
+            lbCaption.textContent = item.caption;
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
+          });
+        });
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeCat = tab.dataset.gcat;
+          tabs.forEach((t) => {
+            t.classList.remove('bg-cocoa-900', 'text-ivory-50');
+            t.classList.add('bg-ivory-200', 'text-cocoa-800');
+          });
+          tab.classList.remove('bg-ivory-200', 'text-cocoa-800');
+          tab.classList.add('bg-cocoa-900', 'text-ivory-50');
+          renderGallery();
+        });
+      });
+
+      document.getElementById('close-lightbox').addEventListener('click', () => {
+        lb.classList.add('hidden');
+        lb.classList.remove('flex');
+      });
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb) {
+          lb.classList.add('hidden');
+          lb.classList.remove('flex');
+        }
+      });
+
+      renderGallery();
+    });
+  </script>
+</body>
+</html>
