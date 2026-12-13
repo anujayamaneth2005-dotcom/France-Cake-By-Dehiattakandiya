@@ -743,6 +743,41 @@
     );
     els.forEach((el) => observer.observe(el));
   }
+  // Supabase Connect
+const SUPABASE_URL = "https://yvckdsoixosuhvcysibr.supabase.co/rest/v1/";
+const SUPABASE_KEY = "process.env.SUPABASE_KEY";
+
+async function saveOrder(orderData){
+  const res = await fetch(SUPABASE_URL + "/rest/v1/orders", {
+    method: "POST",
+    headers: {
+      "apikey": SUPABASE_KEY,
+      "Authorization": "Bearer " + SUPABASE_KEY,
+      "Content-Type": "application/json",
+      "Prefer": "return=representation"
+    },
+    body: JSON.stringify(orderData)
+  });
+  return await res.json();
+}
+
+// Custom Order Page එකේ Form එක
+document.getElementById('orderForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  let order = {
+    customer_name: document.getElementById('name').value,
+    phone: document.getElementById('phone').value,
+    cake_name: document.getElementById('cake').value,
+    order_date: document.getElementById('date').value,
+    message: document.getElementById('msg').value,
+    price: 5000,
+    payment_status: "pending"
+  };
+  await saveOrder(order);
+  alert("Order එක ලැබුණා! දැන් Payment එක කරන්න");
+  // Payment Page එකට යවනවා
+  window.location.href = "payment.html";
+});
 
   // Initialize shared chrome on DOMContentLoaded
   document.addEventListener('DOMContentLoaded', () => {
