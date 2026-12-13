@@ -479,16 +479,32 @@
       orderModal.classList.add('hidden');
       orderModal.classList.remove('flex');
     });
-    document.getElementById('direct-order-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const form = e.target;
-      const name = form.customerName.value;
-      window.CartStore.clear();
-      orderModal.classList.add('hidden');
-      orderModal.classList.remove('flex');
-      form.reset();
-      showToast(`Merci ${name}! Your cake reservation has been received. We will call you shortly.`);
-    });
+    document.getElementById('direct-order-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const items = window.CartStore.getItems();
+  const total = window.CartStore.getSubtotal();
+
+  let order = {
+    customer_name: form.customerName.value,
+    phone: form.customerPhone.value,
+    cake_name: items.map(i => `${i.name} (${i.sizeLabel}) x${i.qty}`).join(', '),
+    order_date: form.deliveryDate.value,
+    message: form.deliveryType.value + " | Total: " + total,
+    price: total,
+    payment_status: "pending"
+  };
+
+  await saveOrderToDB(order);
+  
+  window.CartStore.clear();
+  orderModal.classList.add('hidden');
+  orderModal.classList.remove('flex');
+  form.reset();
+  showToast(`Merci ${order.customer_name}! Order එක Database එකට ගියා.`);
+  // Payment Page එකට යවනවා
+  window.location.href = "payment.html";
+});
   }
 
   window.openCartDrawer = function () {
@@ -744,10 +760,11 @@
     els.forEach((el) => observer.observe(el));
   }
   // Supabase Connect
-const SUPABASE_URL = "https://yvckdsoixosuhvcysibr.supabase.co/rest/v1/";
-const SUPABASE_KEY = "process.env.SUPABASE_KEY";
+// ===== SUPABASE - හරි Code එක =====
+const SUPABASE_URL = "https://yvckdsoixosuhvcysibr.supabase.co";
+const SUPABASE_KEY = "sb_publishable_x25Fy0s8fFlyFCkj8adGlQ_uLLKKQk0";
 
-async function saveOrder(orderData){
+async function saveOrderToDB(orderData){
   const res = await fetch(SUPABASE_URL + "/rest/v1/orders", {
     method: "POST",
     headers: {
@@ -758,7 +775,9 @@ async function saveOrder(orderData){
     },
     body: JSON.stringify(orderData)
   });
-  return await res.json();
+  const data = await res.json();
+  console.log("Saved Order:", data);
+  return data;
 }
 
 // Custom Order Page එකේ Form එක
