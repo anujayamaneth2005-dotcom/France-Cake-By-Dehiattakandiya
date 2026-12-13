@@ -5,7 +5,7 @@
 
 (function () {
   const CART_KEY = 'france_cake_dehiattakandiya_cart_v1';
-  const PHONE_WHATSAPP = '94774803253'; // Placeholder Dehiattakandiya boutique WhatsApp
+  const PHONE_WHATSAPP = '+94774803253'; // Placeholder Dehiattakandiya boutique WhatsApp
 
   // Format currency in Sri Lankan Rupees
   window.formatLKR = function (amount) {
@@ -262,7 +262,7 @@
               <ul class="space-y-3 text-sm text-ivory-200/75">
                 <li>Main Street, Dehiattakandiya<br/>Ampara District, Sri Lanka</li>
                 <li><span class="text-gold-300">Open Daily:</span> 8:30 AM – 8:30 PM</li>
-                <li><a href="tel:+94771234567" class="hover:text-gold-300 transition">+94 77 123 4567</a></li>
+                <li><a href="tel:+94774803253" class="hover:text-gold-300 transition">+94774803253</a></li>
                 <li><a href="mailto:bonjour@francecakedehiattakandiya.lk" class="hover:text-gold-300 transition break-all">bonjour@francecakedehiattakandiya.lk</a></li>
               </ul>
             </div>
