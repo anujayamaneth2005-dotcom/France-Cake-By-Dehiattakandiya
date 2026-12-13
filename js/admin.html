@@ -1,18 +1,38 @@
-<h1>Orders</h1>
-<div id="orderList"></div>
+<h1>Orders - France Cake</h1>
+<button onclick="loadOrders()">Refresh</button>
+<div id="orderList">Loading...</div>
+
 <script>
+// 👇 මේ දෙක නැතුව Admin එක වැඩ කරන්නේ නෑ. මේක තමයි අඩු වෙලා තිබ්බේ
+const SUPABASE_URL = "https://yvckdsoixosuhvcysibr.supabase.co";
+const SUPABASE_KEY = "මෙතනට ඔයාගේ anon key එක දාන්න - eyJhbG...";
+
 async function loadOrders(){
-  const res = await fetch(SUPABASE_URL + "/rest/v1/orders?order=created_at.desc", {
-    headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY }
-  });
-  const orders = await res.json();
-  document.getElementById('orderList').innerHTML = orders.map(o => `
-    <div style="border:1px solid #ddd; padding:10px; margin:10px;">
-      <b>${o.customer_name}</b> - ${o.phone} <br>
-      Cake: ${o.cake_name} | Date: ${o.order_date} <br>
-      Payment: ${o.payment_status}
-    </div>
-  `).join('');
+  try {
+    const res = await fetch(SUPABASE_URL + "/rest/v1/orders?order=created_at.desc", {
+      headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY }
+    });
+    const orders = await res.json();
+    console.log(orders);
+
+    if(!orders || orders.length === 0){
+      document.getElementById('orderList').innerHTML = "<p>තවම Order නෑ.</p>";
+      return;
+    }
+
+    document.getElementById('orderList').innerHTML = orders.map(o => `
+      <div style="border:1px solid #ddd; padding:10px; margin:10px; border-radius:10px;">
+        <b>${o.customer_name}</b> - ${o.phone} <br>
+        Cake: ${o.cake_name} | Date: ${o.order_date} <br>
+        Total: Rs. ${o.price} <br>
+        Payment: ${o.payment_status} <br>
+        <small>${o.message || ''}</small>
+      </div>
+    `).join('');
+  } catch(err) {
+    document.getElementById('orderList').innerHTML = "Error: " + err;
+    console.log(err);
+  }
 }
 loadOrders();
 </script>
