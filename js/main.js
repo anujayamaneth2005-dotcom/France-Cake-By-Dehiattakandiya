@@ -5,7 +5,7 @@
 
 (function () {
   const CART_KEY = 'france_cake_dehiattakandiya_cart_v1';
-  const PHONE_WHATSAPP = '94771234567'; // Placeholder Dehiattakandiya boutique WhatsApp
+  const PHONE_WHATSAPP = '94764332153'; // Placeholder Dehiattakandiya boutique WhatsApp
 
   // Format currency in Sri Lankan Rupees
   window.formatLKR = function (amount) {
